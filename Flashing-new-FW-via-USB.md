@@ -21,10 +21,12 @@ Check that you're connected with "$?", which should print the command menu. Send
 
 ### (Windows) Installing correct USB driver for the DFU mode
 Once you have entered the BMS into the DFU mode it should first disconnect the COM port and shortly reappear as "STM Device in DFU Mode".
+
 ![](https://esk8-news-objects.s3.dualstack.us-east-1.amazonaws.com/uploads/original/3X/0/5/0590177b5eecee274c62918d672df5bdf4ef7a38.png)
 ![](https://esk8-news-objects.s3.dualstack.us-east-1.amazonaws.com/uploads/original/3X/0/6/0649cef6934a2932544ec63d3595c647e62593d1.png) 
 
 At this point you need to change the USB original driver with Zadig for the "STM Device in DFU Mode"/"STM32 BOOTLOADER" to a "WinUSB" one.
+
 ![](https://esk8-news-objects.s3.dualstack.us-east-1.amazonaws.com/uploads/original/3X/6/2/620f92e166939401a8ba7e27e731c792485bbe17.png)
 
 The device should then appear as "STM32 BOOTLOADER" in the device manager. done.
@@ -32,7 +34,7 @@ The device should then appear as "STM32 BOOTLOADER" in the device manager. done.
 ![](https://esk8-news-objects.s3.dualstack.us-east-1.amazonaws.com/uploads/original/3X/d/7/d73385d8ec95d66caed5c5b158789270f315b268.png)
 
 ### Flashing new firmware
-First get your new firmware image file either from the githubs release page or the "Binaries" folder found in the root directory. Download the .bin-file of the wanted FW-version. I recommend putting it in the same folder as you have extracted the DFU-util into.
+First get your new firmware image file either from the github's release page or the "Binaries" folder found in the root directory. Download the .bin-file of the wanted FW-version. I recommend putting it in the same folder as you have extracted the DFU-util into.
 
 ![](https://esk8-news-objects.s3.dualstack.us-east-1.amazonaws.com/uploads/original/3X/4/e/4e63f85b5548bfd5f1f9ece3b4b418f67a22ef40.png)
 
@@ -60,4 +62,4 @@ Now it's important that you keep retrying the flashing command until the new ima
 I succeeded luckily on the 2nd attempt.
 ![](https://esk8-news-objects.s3.dualstack.us-east-1.amazonaws.com/uploads/original/3X/5/2/527738784eed341de3afe048d3372d0ab1288b5e.png)
 
-After the flashing finishes successfully, the BMS will exit DFU mode and boot into user application. Check through the terminal that the FW has upgraded and I recommend loading the default parameter values and then using your backed up ones to rewrite the old values back.
+After the flashing finishes successfully, the BMS will exit DFU mode and boot into user application. Check through the terminal that the FW has upgraded and I recommend loading the default parameter values and then using your backed up ones to rewrite the old values back and save them to the Flash memory. This method can also be used to downgrade the FW to an earlier version, by simply selecting an older binary image file in the DFU-util.
