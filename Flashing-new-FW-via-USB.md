@@ -25,8 +25,9 @@ Once you have entered the BMS into the DFU mode it should first disconnect the C
 ![](https://esk8-news-objects.s3.dualstack.us-east-1.amazonaws.com/uploads/original/3X/0/5/0590177b5eecee274c62918d672df5bdf4ef7a38.png)
 ![](https://esk8-news-objects.s3.dualstack.us-east-1.amazonaws.com/uploads/original/3X/0/6/0649cef6934a2932544ec63d3595c647e62593d1.png) 
 
-At this point you need to change the USB original driver with Zadig for the "STM Device in DFU Mode"/"STM32 BOOTLOADER" to a "WinUSB" one.
+At this point you need to change the USB original driver with Zadig for the "STM Device in DFU Mode"/"STM32 BOOTLOADER" to a "WinUSB" one. Go to Options->"List all devices" to list all the USB devices.
 
+![](https://esk8-news-objects.s3.dualstack.us-east-1.amazonaws.com/uploads/original/3X/5/5/5514a7fa0c3599631229639ac498c2417b5a56ab.png)
 ![](https://esk8-news-objects.s3.dualstack.us-east-1.amazonaws.com/uploads/original/3X/6/2/620f92e166939401a8ba7e27e731c792485bbe17.png)
 
 The device should then appear as "STM32 BOOTLOADER" in the device manager. done.
@@ -38,7 +39,7 @@ First get your new firmware image file either from the github's release page or 
 
 ![](https://esk8-news-objects.s3.dualstack.us-east-1.amazonaws.com/uploads/original/3X/4/e/4e63f85b5548bfd5f1f9ece3b4b418f67a22ef40.png)
 
-Open your command line interface by holding SHIFT and RIGHT-CLICKing in the folder and selecting "Open command window here", this automatically sets the working directory to the folder where you open the command line from.
+Open your command line interface by holding SHIFT and RIGHT-CLICKing in the folder and selecting "Open command window here", this automatically sets the working directory to the folder where you open the command line from. (WIN10 v1709 or newer) go to the DFU-util folder and then click on the folder's address path and type "CMD" to open the command line interface set in the directory.
 
 ![](https://esk8-news-objects.s3.dualstack.us-east-1.amazonaws.com/uploads/original/3X/8/d/8d2a89f93c460ac856c539c1589a738ed6cac892.png)
 
