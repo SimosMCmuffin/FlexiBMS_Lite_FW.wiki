@@ -44,3 +44,20 @@ Try entering command "dfu-util -l", this will list any DFU devices found on the 
 
 ![](https://esk8-news-objects.s3.dualstack.us-east-1.amazonaws.com/uploads/original/3X/a/2/a2d95fbc8727da4e6ab1f977c2f36d51ce31c762.png)
 
+Note what the alt-number is for the "Internal Flash", this will be used for the flashing command.
+
+![](https://esk8-news-objects.s3.dualstack.us-east-1.amazonaws.com/uploads/original/3X/d/f/df4899ec1583da3d9810156de6182acf40431455.png)
+
+Now is time to give the flashing command and tell what device to flash, what memory address and what file.
+
+Basic command would be “dfu-util.exe -a 0 -s 0x08000000:leave -D BINARYNAME.bin”. Meaning device at alt=0, starting memory address 0x08000000 and leave DFU-mode after flashing, binary (.bin) image file name XxXxXxXx.bin .
+
+The flashing process will start and will likely fail couple times with a message shown below. There is a bug in the STM-bootloader that causes the DFU commands to sometimes or even often to fail.
+![](https://esk8-news-objects.s3.dualstack.us-east-1.amazonaws.com/uploads/original/3X/d/3/d30b5aa765561dcbe4da7e59b00f03b06d881cf7.png)
+
+Now it's important that you keep retrying the flashing command until the new image gets successfully flashed, otherwise you'll be left with a corrupted FW and now you need to use a hardware programmer to flash a clean FW into the MCU, because you can't enter into the DFU-mode through the terminal anymore.
+
+I succeeded luckily on the 2nd attempt.
+![](https://esk8-news-objects.s3.dualstack.us-east-1.amazonaws.com/uploads/original/3X/5/2/527738784eed341de3afe048d3372d0ab1288b5e.png)
+
+After the flashing finishes successfully, the BMS will exit DFU mode and boot into user application. Check through the terminal that the FW has upgraded and I recommend loading the default parameter values and then using your backed up ones to rewrite the old values back.
