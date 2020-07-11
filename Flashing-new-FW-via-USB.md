@@ -1,0 +1,4 @@
+# Overview
+This method uses the STM32-microcontrollers' built-in bootloader already burned into the memory from the factory by STmicroelectronics. It is located in the non-erasable section of the memory so it cannot removed, but it also doesn't use application memory space. 
+
+When entering the STM-bootloader, it initializes some of the peripherals into use and through those old firmware can be read out or new firmware written in. In our use case we take advantage of the USB initialization into DFU-mode (Device Firmware Upgrade). To enter STM's-bootloader you need to be able to open a COM port connection to the BMS via a terminal software and then send "**$B**" to give the command to exit the user application and enter the STM-bootloader.
