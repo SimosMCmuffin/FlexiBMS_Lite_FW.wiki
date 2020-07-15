@@ -1,4 +1,4 @@
-**Recommended connecting order of things into the BMS is first the battery pack's terminal connection and after that the balance/sense connector. When disconnecting, do the connecting order in reverse. aka, first disconnect balance/sense connector and then the battery pack terminal.**
+**Recommended _connecting_ order of things into the BMS is first the battery pack's terminal connection and after that the balance/sense connector. When disconnecting, do the connecting order in reverse. aka, first _disconnect_ balance/sense connector and then the battery pack terminal.**
 
 ![](https://esk8-news-objects.s3.dualstack.us-east-1.amazonaws.com/uploads/original/3X/2/8/28889bd6a1a180fea08f19a1190325b853fd2388.png)
 
