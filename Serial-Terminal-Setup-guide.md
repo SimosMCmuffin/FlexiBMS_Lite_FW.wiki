@@ -35,5 +35,3 @@ I recommend then setting the "Newline at" to "CR+LF", so the terminal interprets
 At the bottom is the TX input, so write "$?" (without the quotes) and it should print the command menu.
 
 ![](https://esk8-news-objects.s3.dualstack.us-east-1.amazonaws.com/uploads/original/3X/b/7/b7d67bdecca97c4a1ff03488e216c621237283f1.png)
-
-## Usage
