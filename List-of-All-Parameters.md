@@ -1,3 +1,5 @@
+### 0.6
+
 List of all configurable parameters and their descriptions available in the newest FW version.
 
 | Par.# | Name | Description (units) [var.type] {default value} |
