@@ -1,7 +1,5 @@
 ### 0.6
 
-List of all configurable parameters and their descriptions available in the newest FW version.
-
 | Par.# | Name | Description (units) [var.type] {default value} |
 | --- | --- | --- |
 | $0 | packCellCount | Number of series cells in the battery pack, _0;3-12 _[uint] {12} |
