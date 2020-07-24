@@ -1,4 +1,6 @@
-### 0.6
+### 0.7
+
+List of all configurable parameters and their descriptions available in the newest FW version.
 
 | Par.# | Name | Description (units) [var.type] {default value} |
 | --- | --- | --- |
@@ -44,3 +46,6 @@
 | $30 | AdcOversampling | MCU's internal ADC's oversampling ratio, _1;2;4;8;16_ [uint] {16} |
 | $31 | stayActiveTime | How long BMS stays in active mode before going to low-power standby mode, _0-10000_ (hours) [uint] {100} |
 | $32 | keep5ValwaysOn | Allows BMS to keep the 5V buck converter always on, even in low-power mode, note. increases quiescent current, set to '1' to enable, _0;1_ [bool] {0} |
+| $33 | balTempRatio | Value used to dynamically set the max allowed balancing resistors to be on at any time based on the maxBMStemp($16) and measured board temperature, equation for the max allowed balancing resistors is [(maxBMStemp - currentBMStemp)/balTempRatio], uses old static max resistors on of 6 if value set to '0', _0-10_ [uint] {3} |
+| $34 | storageCellVoltage | If storage discharging is enabled, then this is the voltage the cells will be discharged to, _0-5000_ (mV) [uint] {3800} |
+| $35 | timeToStorageDischarge | How many hours to wait since last charging event to start the storage discharging, set value to '0' to disable, _0-65000_ [uint] {0} |
