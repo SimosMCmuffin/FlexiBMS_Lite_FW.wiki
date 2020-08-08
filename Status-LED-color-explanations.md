@@ -1,4 +1,4 @@
-Note. For the status LED to be able to light up a battery pack needs to be connected at least to the terminal connectors, as the status LED gets it power from the pack side.
+Note. For the status LED to be able to light up a battery pack needs to be connected to the pack terminal connection, as the status LED gets it power from the pack.
 
 | Color  | Description |
 | --- | --- |
