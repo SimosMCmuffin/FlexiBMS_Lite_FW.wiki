@@ -19,3 +19,12 @@ Pinout for the BMS
 | +5V | +5V buck regulator output, max load 200 mA (shared with +3V3 output) |
 | EXT-NTC | External NTC-temperature probe connection. Use a 10k resistance @ 25C NTC, beta-value can be configured |
 | Cell- 0-12 | Pack cell connections |
+
+Here are the connections for the test points (TPx). They are used for the MCU's (STM32L433__) programming connections with a SWD-programmer.
+| Pin name | Description |
+| --- | --- |
+| TP1 | +3V3 |
+| TP2 | GND |
+| TP3 | SWDIO |
+| TP4 | SWCLK |
+| TP5 | RESET |
