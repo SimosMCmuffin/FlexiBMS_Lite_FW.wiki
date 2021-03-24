@@ -14,4 +14,4 @@ Updated 24.3.2021, FW 0.18 released
 | $K | MCU software reset command |
 | $S | Save the current configurable parameters to Flash |
 | $L | Load the last saved parameters from Flash |
-| $D | Loads default values to all parameters, recommended to use after flashing new firmware |
+| $D | Loads default values to all parameters |
