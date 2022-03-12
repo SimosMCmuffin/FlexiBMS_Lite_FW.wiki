@@ -1,3 +1,5 @@
+### 0.19
+
 ### 0.7
 
 List of all configurable parameters and their descriptions available in the newest FW version.
