@@ -4,9 +4,9 @@ List of all configurable parameters and their descriptions available.
 
 | Par.# | Name | Description (units) [var.type] {default value} |
 | --- | --- | --- |
-| $0 | packCellCount | Number of series cells in the battery pack, _0;3-12 _[uint] {12} |
-| $1 | maxChgCurr | Max allowed charging current, if charging current goes above this, triggers fault "HIGH_CHG_CURR" and halts charging, _0-10000_ (mA) [uint] {6500} |
-| $2 | termCurr | Charging termination current limit, once current falls below this, the charging will be terminated, _0-10000_ (mA) [uint] {300} |
+| $0 | packCellCount | Number of series cells in the battery pack, _0;3-12_ (S-count) [uint] {12} |
+| $1 | maxChgCurr | Max allowed charging current, if charging current goes above this, triggers fault "HIGH_CHG_CURR" and halts charging, _0-12000_ (mA) [uint] {6500} |
+| $2 | termCurr | Charging termination current limit, once current falls below this, the charging will be terminated, _0-12000_ (mA) [uint] {300} |
 | $3 | minCellVolt | Minimum allowed cell voltage, if any cell is below this, they are counted as not detected and will trigger "CELLxx_LOW_VOLT" fault and halts charging, _0-5000_ (mV) [uint] {2000} |
 | $4 | maxCellVolt | Maximum allowed cell voltage, if any cell is above this they are counted as over voltage'd and will trigger "CELLxx_HIGH_VOLT" fault and halts charging, _0-5000_ (mV) [uint] {4250} |
 | $5 | minChgVolt | Charger minimum detection voltage, charger is detected as "connected" once the charger's voltage goes above this, _0-55000_ (mV) [uint] {10000} |
@@ -49,17 +49,17 @@ List of all configurable parameters and their descriptions available.
 | $33 | balTempRatio | Value used to dynamically set the max allowed balancing resistors to be on at any time based on the maxBMStemp($16) and measured board temperature, equation for the max allowed balancing resistors is [(maxBMStemp - currentBMStemp)/balTempRatio], uses old static max resistors on of 6 if value set to '0', _0-10_ [uint] {3} |
 | $34 | storageCellVoltage | If storage discharging is enabled, then this is the voltage the cells will be discharged to, _0-5000_ (mV) [uint] {3800} |
 | $35 | timeToStorageDischarge | How many hours to wait since last charging event to start the storage discharging, set value to '0' to disable, _0-65000_ [uint] {0} |
-| $36 | canActivityTick | If storage discharging is enabled, then this is the voltage the cells will be discharged to, _0-5000_ (mV) [uint] {3800} |
-| $37 | canID | If storage discharging is enabled, then this is the voltage the cells will be discharged to, _0-5000_ (mV) [uint] {3800} |
-| $38 | duringStandby5vOn | If storage discharging is enabled, then this is the voltage the cells will be discharged to, _0-5000_ (mV) [uint] {3800} |
-| $39 | canRxRefreshActive | If storage discharging is enabled, then this is the voltage the cells will be discharged to, _0-5000_ (mV) [uint] {3800} |
+| $36 | canActivityTick | CAN activity status LED tick, good for testing that the BMS is receiving CAN traffic, _0;1_ [bool] {0} |
+| $37 | canID | CAN ID number for this BMS unit, if using multi-BMS setups, all BMS' need to have unique CAN ID, _10-100_ [uint] {10} |
+| $38 | duringStandby5vOn | if set to 1, keeps 5V regulator on if activeTimer is not expired even if USB, charger or Opto not active, _0;1_ [bool] {0} |
+| $39 | canRxRefreshActive | Up to how many minutes a CAN-frame reception can extend activeTimer, set to 0 to disable, _0-60000_ (min) [uint] {0} |
 
 | Par.# | Name | Description |
 | --- | --- | --- |
-| $40 | canWakeUp | Offset calibration value for AD-conversion for **Pack voltage**, _0.0-10000.0_ [float] {0.0} |
-| $41 | parallelPackCount | Gain calibration value for AD-conversion for **Charger voltage**, _0.0-2.0_ [float] {1.0000} |
-| $42 | currentVoltageRatio | 0-255, current voltage ratio for parallel packs starting charging, set to 0 for no scaling, [uint] {0} |
-| $43 | restartChargTime | s (seconds), how much time to wait before attempting to restart charging from a non-fault charging end, set to 0 to disable, [uint16_t] {0} |
+| $40 | canWakeUp | Can be used to allow CAN activity to wake-up the BMS from sleep, increases sleep mode quiescent current slightly, set to 0 to disable, _0;1_ [bool] {0} |
+| $41 | parallelPackCount | How many parallel packs there are in addition to this unit, set to 0 to disable, _0-3_ [uint] {0} |
+| $42 | currentVoltageRatio | Current voltage ratio for parallel packs starting charging, set to 0 for no scaling/compensation, _0-255_ [uint] {0} |
+| $43 | restartChargTime | How much time to wait before attempting to restart charging from a non-fault charging end, set to 0 to disable, _0-60000_ [uint] {0} |
 
 ### FW 0.7
 
