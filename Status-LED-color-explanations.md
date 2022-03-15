@@ -5,7 +5,7 @@ Note. For the status LED to be able to light up a battery pack needs to be conne
 | --- | --- |
 | Blue solid | 5V detected from USB-connector and USB is initialized |
 | Green solid | Charging is starting or is in progress (current is flowing from charger to the battery) |
-| Green blink | Charging is starting or is in progress (current is flowing from charger to the battery) |
+| Green blink | Charging is finished |
 | Yellow solid | BMS is balancing (can happen along side charging) or storage discharging |
 | Red solid | BMS in fault state during charging and charging has been paused, charging will be reattempted to restart after refreshWaitTime ($18) has passed |
 | Magenta/purple solid | BMS has logged fault flags, clear flags to remove indication |
