@@ -102,6 +102,83 @@ This parameter can be used to set the external NTC-probe's Beta-value if it's so
 ## $30 (ADC Oversampling)
 This parameter can be used to change the oversampling setting used by the MCU's ADC. By default it's set to 16, meaning that the ADC takes 16 samples and then takes the average of that result. Allowed values: 1;2;4;8;16.
 
-Can be set to lower sampling if wanting to check the true jitter amount in the readings. After changing the parameter and saving them to the flash, the MCU needs to be reset for the ADC to be initialized with the new oversampling setting.
+Can be set to lower sampling if wanting to check the true jitter amount in the readings, as oversampling can hide the noise and jitter really present in the measurable signals. After changing the parameter and saving them to the flash, the MCU needs to be reset for the ADC to be initialized with the new oversampling setting.
 
 ## $31 (Stay active time)
+More info on the different power modes [HERE](https://github.com/SimosMCmuffin/FlexiBMS_Lite_FW/wiki/Power-modes).
+
+This parameter sets the amount of time in hours that the BMS will stay in active mode. Powering up the BMS, a detected charger, activated Opto-input and if $40 (CAN wake-up) is set to 1 and CAN-bus activity is detected in the low-power mode reset the timer back up to the configured time. After the stayActiveTime-timer has lapsed, the BMS switches to low-power mode.
+
+## $32 (keep 5V always On)
+Setting this parameter to 1 forces the switch-mode 5V regulator to always be enabled, regardless of power mode or activation signals.
+
+Increases quiescent current draw from battery greatly. Not recommend to be enabled for long term storage.
+
+## $33 (Balancing temperature ratio)
+This parameter allows dynamically changing the max amount of active balancing resistors based on the BMS temperature, if set to 0, then the BMS uses a static maximum of 5 resistors allowed to balance at any time.
+
+The way this works, is that first the current BMS temperature is compared to the configured maximum BMS temp ($16) and the difference is then divided by the $33 (balancing temperature ratio) and the resulting integer number is the maximum allowed resistors to be used for balancing at that point. This means that as the measured BMS temperature rises and approaches the maximum allowed BMS temperature, the allowed amount of active balancing resistors goes down, decreasing the extra heat generated on the BMS itself.
+
+For example, current BMS temperature is 300K and max BMS temp is 330K. 330(K) - 300(K) = 30, if set $33 is set to 3 (default), then the maximum allowed active balancing resistors is 30 / 3 = 10. if the $33 was set to 6, then max allowed active balancing resistors is 30 / 6 = 5.
+
+Note. This parameter is only used to calculate the maximum active balancing resistors allowed at any time based on temperature, but if less cells need to be balanced, then in that case this parameter doesn't do anything. In case that there are more cells that need to be balanced than the max allowed active resistors, then the BMS will prioritize the most un-balanced cells first (highest voltage difference, when compared to the lowest voltage cell).
+
+## $34 (Storage cell voltage)
+If storage discharging is enabled by setting $35 to something else than 0, then this parameter configures the voltage that the cells will be discharged to when the time configured with $35 (Storage discharge timer) has lapsed.
+
+## $35 (Time to storage discharge)
+When this parameter is set to something else than 0, then storage discharging is used. The discharging of the cells to storage voltages will start when the amount of time configured in hours with $35 has lapsed, since the last charging event ended for the battery.
+
+## $36 (CAN-communication LED activity tick)
+With this setting enabled, the onboard LED on the BMS will give short **cyan** flashes when the BMS receives CAN-frames successfully, meaning no frame error and correct CAN ID. This can be used to quickly verify that the BMS is receiving CAN-communication successfully.
+
+If the CAN activity tick is enabled, but no cyan flashes are seen (assuming that there is a device sending CAN-frames to the BMS) then it could either mean that the onboard CAN-tranceiver is unpowered, incorrect CAN ID is being used to send frames to the BMS, there is no device sending frames to the BMS or the wiring is wrong (CANH and CANL the wrong way around for example).
+
+Note. That if CAN-communication needs to be received even if a charger is not connected or the Opto-input is activated, then you need to enable parameter $38 (during standby 5V on), because otherwise the switch-mode 5V regulator is off, which powers the CAN-tranceiver on the BMS.
+
+## $37 (CAN ID)
+This is the CAN ID the BMS will identify itself as. Needs to be unique. By default "10".
+
+The BMS will discard with it's internal HW filters any  CAN-frames that do not have the correct ID.
+
+If changed, then save parameters to flash with "$S" and reboot the BMS with "$R", so the new CAN ID value is loaded into the HW filters.
+
+## $38 (during standby 5V on)
+Enabling this setting will keep the switch-mode 5V regulator on, if the $31 stayActiveTime hasn't lapsed, but no charger is detected or the Opto-input is not active. Whereas, if this setting is disabled, the switch-mode 5V regulator is turned off, if no charger is detected or the Opto-input is not active.
+
+In the case that you want to use CAN-communication, but have problems getting it to work, I recommend enabling this setting, to make sure that the CAN-tranceiver on the BMS will stay powered on.
+
+In comparison to $32 (keep 5V always On), enabling this setting will still allow the BMS to disable the switch-mode 5V regulator when going into the low-power mode.
+
+## $39 (CAN RX refresh active time)
+Enabled by setting it to something else than 0. This parameter can be used to keep the BMS in the active mode, by increasing/refreshing the length of the stayActiveTime-timer, so it doesn't go into low-power mode, by receiving CAN-frames.
+
+It's configured as minutes and will refresh the stayActiveTime-timer **UP TO** that time. For example, $39 is set to 10 (minutes), if a CAN-frame is succesfully reached, but the stayActiveTime has 300 minutes still left, then it has no effect, but if the stayActiveTime has for example 5 minutes still left, then the successful CAN-frame reception would refresh it to the configured 10 minutes.
+
+Useful to keep the BMS from going into low-power mode to allow CAN-communication, but not to extend the time to the full $31 (Stay active time) length, so once the CAN-communication stops, the BMS will soon enter low-power mode to save power.
+
+## $40 (CAN wake-up)
+Enabling this setting by setting it to 1, allows the BMS to scan the CAN-bus for activity (any bus activity will do this, even if it's not meant for the particular BMS' CAN ID) in low-power mode periodically and if activity is found, then the stayActiveTime-timer is refreshed to the full time as configured via $31 (Stay active time) and it will wake-up the BMS to active mode.
+
+## $41 (Parallel pack count)
+**note. still experimental as of FW 0.19**
+
+This parameter is used in the case that you're running multiple battery packs, with their own BMS', connected to the same charger-port. It tells the BMS the amount of parallel packs connected in the setup. 0 means that there are no parallel packs, aka normal standalone operation. 1 would tell the BMS to expect to see 1 parallel pack and so on.
+
+More detailed info on how to configure and run packs in parallel mode is described [HERE](https://github.com/SimosMCmuffin/FlexiBMS_Lite_FW/wiki/Parallel-pack-configuration-and-operation).
+
+## $42 (Current voltage ratio)
+**note. still experimental as of FW 0.19**
+
+This is used in parallel pack operation mode ($41 is not 0) and is used to compensate pack voltages based on the charging current.
+
+More detailed info on how to configure and run packs in parallel mode is described [HERE](https://github.com/SimosMCmuffin/FlexiBMS_Lite_FW/wiki/Parallel-pack-configuration-and-operation).
+
+## $43 (Restart charging time)
+This parameter sets in seconds, the time to wait after a **successful** ending of charging (not fault-based stop) to restarting charging again.
+
+There are a few use cases where one could want to restart charging automatically after a set time. 
+
+For example, balancing a heavily unbalanced pack, so the top cells are kept near the full voltages over time.
+
+In solar applications, if the panels are covered by a cloud and the charging current drops below the $2 (Termination current limit), which is a successful charging end condition, as otherwise the BMS would not restart the charging unless the charger side voltage drop below $5 (Minimum charger voltage) and come back up, which the BMS would interpret as the charger being disconnected and reconnected. $43 allows the charging to restart without disconnecting the charger, after the set time, which in solar application could be set to a few seconds, so the BMS "actively checks" if there is positive current/power available towards the battery.
