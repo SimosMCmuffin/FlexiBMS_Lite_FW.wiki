@@ -1,6 +1,7 @@
 ### FW 0.19
 
 List of all configurable parameters and their descriptions available.
+More detailed descriptions for all parameters can be found [HERE](https://github.com/SimosMCmuffin/FlexiBMS_Lite_FW/wiki/$-Parameter-detailed-descriptions)
 
 | Par.# | Name | Description (units) [var.type] {default value} |
 | --- | --- | --- |
