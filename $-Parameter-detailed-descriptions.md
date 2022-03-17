@@ -74,10 +74,10 @@ Used only if $14 is configured as something else than "0". If you're using an ex
 Can be used to measure the temperature at the pack itself (if that's where you have positioned the external NTC-probe) to protect it from being charged at too high of a temperature, potentially damaging the cells.
 
 ## $15 (Minimum allowed BMS temperature)
-Functionally identical to $13, but uses the temperature sensors placed on the BMS itself.
+Functionally identical to $13, but uses the temperature sensors available on the BMS itself.
 
 ## $16 (Maximum allowed BMS temperature)
-Functionally identical to $14, but uses the temperature sensors placed on the BMS itself.
+Functionally identical to $14, but uses the temperature sensors available on the BMS itself.
 
 ## $17 (Always balancing)
 This true/false setting is used to allow balancing to happen outside of charging, whereas normally balancing is only allowed then charging is happening or a charger is connected & detected by the BMS. Parameters $11 and $12 still apply.
