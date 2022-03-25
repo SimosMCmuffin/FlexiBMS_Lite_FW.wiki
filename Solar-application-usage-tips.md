@@ -1,1 +1,9 @@
--
+There are some unique differences that are present in solar charging applications when it comes to the BMS' and how they manage their charging algorithms, this page of course will focus on how the FlexiBMS handles charging and how it can be better configured for solar use.
+
+The biggest problem are the early "interruptions" to the charging caused by the solar panels getting momentarily shaded by clouds for example. This would cause the charging current to dip noticeably lower (below the termination current limit set with $2-parameter) or maybe even to completely zero, this then causes the charging algorithm to interpret that the charging has successfully concluded as the charging current has fallen below the termination limit. 
+
+Normally the only way to reset the charging state machine back to zero would be to disconnect the charger, or more specifically make the voltage on the charging port fall below the voltage set with $5 (Minimum charger voltage), after the charger port voltage falls below this, the BMS concludes that the charger has been disconnected and therefore resets the charging state machine.
+
+**But in FW 0.19 I have added a new parameter $43 (Restart charging time)**, which allows to set a time in seconds after the charging has successfully concluded (aka, not fault based stop) to reset the charging state machine back to initial starting point. If the charger port voltage is still below the minimum charger voltage ($5) then it will wait for the voltage to go over that voltage and then attempt to start charging (aka. normal behavior as if the charger was disconnected), or immediately restart charging if the charger voltage is already over the minimum voltage.
+
+I'd say a good setting for normal solar usage would be to set the $43=10, which means that the BMS tries restarting charging every 10 seconds after the charging has otherwise normally ended. So a momentary passing of clouds shading the solar panels wouldn't stop the charging process for too long overall, if the BMS tries to restart the charging every 10 seconds in this point.
